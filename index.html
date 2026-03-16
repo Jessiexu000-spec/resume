@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徐芷欣 | 业务运营</title>
+    <style>
+        :root {
+            --bg: #F7F5F0;
+            --bg-card: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #5A5A5A;
+            --text-tertiary: #8A8A8A;
+            --accent: #D4A574;
+            --accent-dark: #B8956A;
+            --border: #E8E6E1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .hero-name {
+            font-size: clamp(48px, 10vw, 96px);
+            font-weight: 700;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-role {
+            font-size: clamp(20px, 3vw, 28px);
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 40px;
+        }
+
+        .hero-value {
+            font-size: clamp(18px, 2.5vw, 24px);
+            color: var(--text-primary);
+            max-width: 600px;
+            line-height: 1.5;
+            margin-bottom: 48px;
+            font-weight: 500;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: var(--text-primary);
+            color: var(--bg);
+            padding: 16px 32px;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .cta-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-primary);
+            padding: 16px 32px;
+            font-size: 16px;
+            text-decoration: none;
+            border: 1px solid var(--text-primary);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .cta-secondary:hover {
+            background: var(--text-primary);
+            color: var(--bg);
+        }
+
+        /* Proof Strip */
+        .proof-strip {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .proof-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .proof-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-tertiary);
+        }
+
+        .proof-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Featured Results */
+        .featured {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-tertiary);
+            margin-bottom: 48px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .result-card {
+            background: var(--bg-card);
+            padding: 32px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .result-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .result-card:nth-child(2) {
+            margin-top: 40px;
+        }
+
+        .result-card:nth-child(3) {
+            margin-top: 80px;
+        }
+
+        .result-context {
+            font-size: 14px;
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
+        }
+
+        .result-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .result-metric {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent-dark);
+            margin-bottom: 8px;
+        }
+
+        .result-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 120px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .experience-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 60px;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .experience-item:first-child {
+            padding-top: 0;
+        }
+
+        .exp-period {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+
+        .exp-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .exp-company {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .exp-role {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .exp-highlights {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .exp-highlights li {
+            font-size: 15px;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .exp-highlights li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .about-text {
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .about-text strong {
+            color: var(--text-primary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .skill-category {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skill-category-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-tertiary);
+            margin-bottom: 4px;
+        }
+
+        .skill-item {
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 120px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-tertiary);
+        }
+
+        .contact-value {
+            font-size: 20px;
+        }
+
+        .contact-value a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-value a:hover {
+            color: var(--accent-dark);
+        }
+
+        .contact-cta {
+            margin-top: 48px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .proof-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .result-card:nth-child(2),
+            .result-card:nth-child(3) {
+                margin-top: 0;
+            }
+
+            .experience-item {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .hero {
+                min-height: 80vh;
+                padding: 60px 0;
+            }
+
+            .proof-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .proof-strip,
+            .featured,
+            .experience,
+            .about,
+            .contact {
+                padding: 80px 0;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+            }
+
+            .cta-primary,
+            .cta-secondary {
+                text-align: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-name">徐芷欣</h1>
+            <p class="hero-role">业务运营专家 | 广州</p>
+            <p class="hero-value">6年跨行业运营经验，深耕数据运营，覆盖供应链、城市管理、医美电商等高复杂度场景，具备极强的业务适应与迁移能力。</p>
+            <div class="hero-ctas">
+                <a href="#contact" class="cta-primary">联系我</a>
+                <a href="#experience" class="cta-secondary">查看经历</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof Strip -->
+    <section class="proof-strip">
+        <div class="container">
+            <div class="proof-grid">
+                <div class="proof-item">
+                    <span class="proof-label">工作经验</span>
+                    <span class="proof-value">6年</span>
+                </div>
+                <div class="proof-item">
+                    <span class="proof-label">项目管控</span>
+                    <span class="proof-value">10+并行项目</span>
+                </div>
+                <div class="proof-item">
+                    <span class="proof-label">交付准时率</span>
+                    <span class="proof-value">95%+</span>
+                </div>
+                <div class="proof-item">
+                    <span class="proof-label">所在城市</span>
+                    <span class="proof-value">广州</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Results -->
+    <section class="featured">
+        <div class="container">
+            <h2 class="section-title">代表成果</h2>
+            <div class="results-grid">
+                <article class="result-card">
+                    <span class="result-context">侨银城市管理 · 督导专员</span>
+                    <h3 class="result-title">多线项目进度管控体系搭建</h3>
+                    <div class="result-metric">95%+</div>
+                    <p class="result-desc">统筹10+个并行项目的全生命周期管理，建立动态项目台账，通过关键里程碑预警机制确保节点按期交付。累计推动解决30+项运营难点。</p>
+                </article>
+                <article class="result-card">
+                    <span class="result-context">钱大妈供应链 · 业务助理</span>
+                    <h3 class="result-title">库存健康度建模与供应链优化</h3>
+                    <div class="result-metric">10%↑</div>
+                    <p class="result-desc">通过ERP系统监控销存数据，识别供需预测偏差风险；主导制定"先进先出"强化方案，倒逼供应商调整10%供货配额，实现库存周转率提升10%，订单按期交付率100%。</p>
+                </article>
+                <article class="result-card">
+                    <span class="result-context">新氧科技 · 销售运营</span>
+                    <h3 class="result-title">大促分层运营与销售效能监控</h3>
+                    <div class="result-metric">150+</div>
+                    <p class="result-desc">针对双11/双12等大促，对150+家机构实施分层管理，重点保障头部机构素材提报。独立负责城市经理业绩指标追踪，产出20+份核心业绩报表。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <h2 class="section-title">工作经历</h2>
+            <div class="experience-list">
+                <div class="experience-item">
+                    <span class="exp-period">2023.05 - 2025.09</span>
+                    <div class="exp-content">
+                        <h3 class="exp-company">侨银城市管理股份有限公司</h3>
+                        <p class="exp-role">督导专员</p>
+                        <ul class="exp-highlights">
+                            <li>统筹10+个并行项目的全生命周期管理，建立动态项目台账，通过关键里程碑预警机制确保95%以上的节点按期交付</li>
+                            <li>独立维护项目问题清单（Issue List），针对非确定性风险及时输出评估报告辅助决策，累计推动解决30+项运营难点</li>
+                            <li>定期组织项目内部会议，负责决议跟进，确保90%以上会议事项在约定周期内闭环落地</li>
+                            <li>推动部门内部项目管理标准化，优化执行规范，显著减少重复沟通成本，提升整体执行效率</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="experience-item">
+                    <span class="exp-period">2020.08 - 2023.05</span>
+                    <div class="exp-content">
+                        <h3 class="exp-company">广州市钱大妈供应链有限公司</h3>
+                        <p class="exp-role">业务助理</p>
+                        <ul class="exp-highlights">
+                            <li>通过ERP系统监控销存数据，识别供需预测偏差风险；主导制定"先进先出"强化方案，实现库存周转率提升10%</li>
+                            <li>负责ERP系统订单跟踪与收货入库，通过流程优化确保订单按期交付率达到100%</li>
+                            <li>审核并重构分拣、入库等环节的SOP流程，建立库存预警机制，有效降低生鲜损耗与业务沟通成本</li>
+                            <li>编制供应链月度总结报告，通过多维度数据呈现为高层提供重要决策参考依据</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="experience-item">
+                    <span class="exp-period">2019.10 - 2020.06</span>
+                    <div class="exp-content">
+                        <h3 class="exp-company">北京新氧科技有限公司</h3>
+                        <p class="exp-role">销售运营实习生</p>
+                        <ul class="exp-highlights">
+                            <li>针对双11/双12等大促，对150+家机构实施分层管理，重点保障头部机构的素材提报</li>
+                            <li>独立负责城市经理业绩指标追踪，产出20+份核心业绩报表，利用数据看板直观呈现业务进度</li>
+                            <li>运用Excel对机构转化率进行多维度拆解，识别推广痛点并提供数据支持</li>
+                            <li>建立结构化新媒体素材库，分类归档文案及视频素材，提升团队调用效率及响应速度</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>金融工程背景，6年跨行业运营经验。精通Excel，熟练运用<strong>Python/SQL</strong>进行数据建模与指标拆解，擅长通过AI工具辅助高效编程。</p>
+                    <br>
+                    <p>具备从0到1构建SOP及复杂项目管理经验，结果导向，强抗压能力与逻辑思维能力。期待在业务运营领域创造更多价值。</p>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4 class="skill-category-title">专业技能</h4>
+                        <span class="skill-item">Excel 精通</span>
+                        <span class="skill-item">Python / SQL</span>
+                        <span class="skill-item">数据分析与建模</span>
+                        <span class="skill-item">SOP流程构建</span>
+                        <span class="skill-item">多项目进度管控</span>
+                        <span class="skill-item">供应链管理</span>
+                    </div>
+                    <div class="skill-category">
+                        <h4 class="skill-category-title">语言能力</h4>
+                        <span class="skill-item">粤语 精通</span>
+                        <span class="skill-item">英语 CET-4</span>
+                    </div>
+                    <div class="skill-category">
+                        <h4 class="skill-category-title">资格证书</h4>
+                        <span class="skill-item">证券从业资格证</span>
+                        <span class="skill-item">基金从业资格证</span>
+                        <span class="skill-item">C1驾驶证</span>
+                    </div>
+                    <div class="skill-category">
+                        <h4 class="skill-category-title">个人特质</h4>
+                        <span class="skill-item">高效执行</span>
+                        <span class="skill-item">强抗压能力</span>
+                        <span class="skill-item">逻辑思维</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">联系方式</h2>
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-item">
+                        <span class="contact-label">手机</span>
+                        <span class="contact-value"><a href="tel:18565109045">18565109045</a></span>
+                    </div>
+                    <div class="contact-item" style="margin-top: 32px;">
+                        <span class="contact-label">邮箱</span>
+                        <span class="contact-value"><a href="mailto:473888544@qq.com">473888544@qq.com</a></span>
+                    </div>
+                    <div class="contact-item" style="margin-top: 32px;">
+                        <span class="contact-label">求职意向</span>
+                        <span class="contact-value">业务运营 | 广州 | 7k-12k | 一周内到岗</span>
+                    </div>
+                </div>
+                <div class="contact-cta">
+                    <p style="font-size: 24px; line-height: 1.6; color: var(--text-secondary);">
+                        如果您对我的经历感兴趣，欢迎随时联系我。我期待与您探讨业务运营领域的机会与合作。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
